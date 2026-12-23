@@ -11,10 +11,9 @@ from openai import OpenAI
 
 warnings.filterwarnings("ignore", message=r".*FP16 is not supported on CPU; using FP32.*")
 
-
 HALLUCINATED_PHRASES = (
     "Sous-titrage ST' 501",
-    "Sous-titres réalisés par la communauté d'Amara.org",
+    "Sous-titres réalisés para la communauté d'Amara.org",
 )
 
 
@@ -277,13 +276,13 @@ class OpenAISTTCaller:
 
             if matched_phrase:
                 # Remove the matched phrase from the end of stripped text
-                remaining_stripped = stripped_text[: -len(matched_phrase)].rstrip()
+                remaining_stripped = stripped_text[:-len(matched_phrase)].rstrip()
                 if not remaining_stripped:
                     # Segment contained nothing else, discard it
                     continue
 
                 # Preserve leading whitespace from the original segment text if any
-                leading_ws = text[: len(text) - len(text.lstrip())]
+                leading_ws = text[:len(text) - len(text.lstrip())]
                 segment = dict(segment)
                 segment["text"] = leading_ws + remaining_stripped
 
@@ -303,4 +302,3 @@ class OpenAISTTCaller:
             print(f"[STT] Texte final: {result.get('text')!r}\n")
 
         return result
-
